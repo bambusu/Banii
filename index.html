@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <title>Buget & Target</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #0f172a;
+            color: white;
+            text-align: center;
+            padding: 40px;
+        }
+
+        h1 {
+            margin-bottom: 30px;
+        }
+
+        .container {
+            background: #1e293b;
+            padding: 30px;
+            border-radius: 12px;
+            max-width: 400px;
+            margin: auto;
+        }
+
+        input {
+            width: 90%;
+            padding: 10px;
+            margin: 10px 0;
+            font-size: 16px;
+            border-radius: 8px;
+            border: none;
+        }
+
+        button {
+            padding: 12px 20px;
+            font-size: 16px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            background: #22c55e;
+            color: black;
+            margin-top: 10px;
+        }
+
+        .display {
+            margin-top: 40px;
+        }
+
+        .sold {
+            font-size: 40px;
+            font-weight: bold;
+            color: #22c55e;
+        }
+
+        .target {
+            font-size: 32px;
+            font-weight: bold;
+            color: #38bdf8;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Manager Buget</h1>
+
+    <div class="container">
+        <input type="number" id="money" placeholder="Introdu suma de bani (SOLD)">
+        <input type="number" id="target" placeholder="Introdu TARGET-ul">
+        <button onclick="updateValues()">Afișează</button>
+    </div>
+
+    <div class="display">
+        <div class="sold" id="soldText">SOLD: 0</div>
+        <div class="target" id="targetText">TARGET: 0</div>
+    </div>
+
+    <script>
+        function updateValues() {
+            const money = document.getElementById("money").value;
+            const target = document.getElementById("target").value;
+
+            document.getElementById("soldText").innerText = "SOLD: " + (money || 0);
+            document.getElementById("targetText").innerText = "TARGET: " + (target || 0);
+        }
+    </script>
+
+</body>
+</html>
